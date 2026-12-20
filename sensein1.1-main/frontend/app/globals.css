@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #FAF7F5;
+    --foreground: #1A1A1A;
+    --primary: #5A3859;
+    --primary-hover: #432542;
+    --border: #EAE5E0;
+  }
+
+  html, :host {
+    font-family: var(--font-sans), 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    line-height: 1.625;
+    letter-spacing: 0em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans), 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  pre, code {
+    font-family: var(--font-mono), 'Outfit', monospace;
+  }
+
+  ::selection {
+    background-color: #5A3859;
+    color: #FFFFFF;
+  }
+}
+
+/* Custom Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5A3859;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #432542;
+}
+
+/* Luxury Card & Glassmorphism Utilities */
+.luxury-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(234, 229, 224, 0.8);
+}
+
+.luxury-gradient-plum {
+  background: linear-gradient(135deg, #5A3859 0%, #2A1329 100%);
+}
+
+.editorial-title {
+  font-family: var(--font-sans), 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Hide spin buttons on number inputs */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Hide scrollbar for clean carousels while keeping scrollability */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
